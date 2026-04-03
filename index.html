@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do any</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="traffic-light">
+        <div id="red" class="light"></div>
+        <div id="yellow" class="light"></div>
+        <div id="green" class="light"></div>
+    </div>
+</body>
+<script>
+    const red = document.getElementById("red");
+    const yellow = document.getElementById("yellow");
+    const green = document.getElementById("green");
+    function startTrafficLight() {
+        function runCycle() {
+            red.classList.add("active");
+            yellow.classList.remove("active");
+            green.classList.remove("active");
+            setTimeout(() => {
+                red.classList.remove("active");
+                yellow.classList.add("active");
+
+                setTimeout(() => {
+                    yellow.classList.remove("active");
+                    green.classList.add("active");
+
+                    setTimeout(() => {
+                        green.classList.remove("active");
+                        runCycle();
+                    }, 3000);
+                }, 3000);
+            }, 5000);
+        }
+        runCycle();
+    }
+    startTrafficLight();
+</script>
+
+</html>
